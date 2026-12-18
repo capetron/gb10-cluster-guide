@@ -17,14 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Clustering NVIDIA GB10 workstations">
 <meta property="og:locale" content="en_US">
-<meta property="article:modified_time" content="2026-10-01">
+<meta property="article:modified_time" content="2026-12-18">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GB10 and DGX Spark Cable Compatibility by Part and Model">
 <meta name="twitter:description" content="Which QSFP112 cable fits each GB10 workstation: part numbers, NVIDIA-listed and owner-reported cables, and fit notes for DGX Spark, ASUS, Dell, MSI, HP, Lenovo, Acer and Gigabyte units.">
 <meta name="twitter:image" content="https://capetron.github.io/gb10-cluster-guide/og.png">
 <link rel="stylesheet" href="../style.css">
 <link rel="sitemap" type="application/xml" href="https://capetron.github.io/gb10-cluster-guide/sitemap.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GB10 and DGX Spark Cable Compatibility by Part and Model", "description": "Which QSFP112 cable fits each GB10 workstation: part numbers, NVIDIA-listed and owner-reported cables, and fit notes for DGX Spark, ASUS, Dell, MSI, HP, Lenovo, Acer and Gigabyte units.", "url": "https://capetron.github.io/gb10-cluster-guide/compatibility/", "dateModified": "2026-10-01", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "image": "https://capetron.github.io/gb10-cluster-guide/og.png", "author": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "publisher": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "isPartOf": {"@type": "WebSite", "name": "GB10 Cluster Guide", "url": "https://capetron.github.io/gb10-cluster-guide/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GB10 and DGX Spark Cable Compatibility by Part and Model", "description": "Which QSFP112 cable fits each GB10 workstation: part numbers, NVIDIA-listed and owner-reported cables, and fit notes for DGX Spark, ASUS, Dell, MSI, HP, Lenovo, Acer and Gigabyte units.", "url": "https://capetron.github.io/gb10-cluster-guide/compatibility/", "dateModified": "2026-12-18", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "image": "https://capetron.github.io/gb10-cluster-guide/og.png", "author": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "publisher": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "isPartOf": {"@type": "WebSite", "name": "GB10 Cluster Guide", "url": "https://capetron.github.io/gb10-cluster-guide/"}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="../">GB10 Cluster Guide</a>
@@ -172,7 +172,8 @@ test the other models ourselves; the shared chip and port come from NVIDIA's GB1
 documentation and each vendor's specification.</p>
 <h2 id="choosing-a-length">Choosing a length</h2>
 <p>0.4 m suits units stacked directly on each other. 0.5 m adds a few inches for
-side-by-side units and for the longest run in a three-node ring. Four or more nodes need a
+side-by-side units and for the longest run in a three- or four-node ring. A four-node ring
+takes four cables, one per unit. Eight nodes, a split cluster, or any-to-any traffic call for a
 switch (<a href="../switched-fabric/">03-switched-fabric.md</a>).</p>
 <h2 id="where-to-buy">Where to buy</h2>
 <p>See <a href="../parts-and-where-to-buy/">08-parts-and-where-to-buy.md</a> for every seller we know

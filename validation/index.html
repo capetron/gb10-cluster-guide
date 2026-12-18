@@ -17,14 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Clustering NVIDIA GB10 workstations">
 <meta property="og:locale" content="en_US">
-<meta property="article:modified_time" content="2026-09-25">
+<meta property="article:modified_time" content="2026-10-08">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Validate a DGX Spark Cluster Fabric: ib_write_bw and iperf3">
 <meta name="twitter:description" content="How to prove a GB10 cluster fabric runs at line rate: ib_write_bw and iperf3 commands, measured results, and what packet_seq_err means.">
 <meta name="twitter:image" content="https://capetron.github.io/gb10-cluster-guide/og.png">
 <link rel="stylesheet" href="../style.css">
 <link rel="sitemap" type="application/xml" href="https://capetron.github.io/gb10-cluster-guide/sitemap.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Validate a DGX Spark Cluster Fabric: ib_write_bw and iperf3", "description": "How to prove a GB10 cluster fabric runs at line rate: ib_write_bw and iperf3 commands, measured results, and what packet_seq_err means.", "url": "https://capetron.github.io/gb10-cluster-guide/validation/", "dateModified": "2026-09-25", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "image": "https://capetron.github.io/gb10-cluster-guide/og.png", "author": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "publisher": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "isPartOf": {"@type": "WebSite", "name": "GB10 Cluster Guide", "url": "https://capetron.github.io/gb10-cluster-guide/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Validate a DGX Spark Cluster Fabric: ib_write_bw and iperf3", "description": "How to prove a GB10 cluster fabric runs at line rate: ib_write_bw and iperf3 commands, measured results, and what packet_seq_err means.", "url": "https://capetron.github.io/gb10-cluster-guide/validation/", "dateModified": "2026-10-08", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "image": "https://capetron.github.io/gb10-cluster-guide/og.png", "author": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "publisher": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "isPartOf": {"@type": "WebSite", "name": "GB10 Cluster Guide", "url": "https://capetron.github.io/gb10-cluster-guide/"}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="../">GB10 Cluster Guide</a>
@@ -46,6 +46,8 @@ share one ISL direction, and 327 Gb/s aggregate with three concurrent pairs incl
 bidirectional ISL. It also explains why a single TCP stream is the wrong tool, how to
 find the right GID index, why a background <code>ib_write_bw</code> server dies with your SSH
 session, and what the <code>packet_seq_err</code> counter is telling you.</p>
+<p>Every figure below is also collected, with its command line and date, in
+<a href="10-benchmark-data.md">10-benchmark-data.md</a> and the CSV under <code>data/</code>, for citing or re-plotting.</p>
 <h2 id="the-tools-and-why">The tools and why</h2>
 <ul>
 <li><strong><code>ib_write_bw</code></strong> (from the <code>perftest</code> package) drives RDMA writes between two hosts and

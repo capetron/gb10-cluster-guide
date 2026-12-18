@@ -17,14 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Clustering NVIDIA GB10 workstations">
 <meta property="og:locale" content="en_US">
-<meta property="article:modified_time" content="2026-09-05">
+<meta property="article:modified_time" content="2026-12-18">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GB10 Switched 200G RoCE Fabric on MikroTik CRS812">
 <meta name="twitter:description" content="Building a 200G RoCE fabric for four to six GB10 nodes on MikroTik CRS812: breakout speed forcing, l2mtu, RSTP and the second-bridge trap.">
 <meta name="twitter:image" content="https://capetron.github.io/gb10-cluster-guide/og.png">
 <link rel="stylesheet" href="../style.css">
 <link rel="sitemap" type="application/xml" href="https://capetron.github.io/gb10-cluster-guide/sitemap.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GB10 Switched 200G RoCE Fabric on MikroTik CRS812", "description": "Building a 200G RoCE fabric for four to six GB10 nodes on MikroTik CRS812: breakout speed forcing, l2mtu, RSTP and the second-bridge trap.", "url": "https://capetron.github.io/gb10-cluster-guide/switched-fabric/", "dateModified": "2026-09-05", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "image": "https://capetron.github.io/gb10-cluster-guide/og.png", "author": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "publisher": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "isPartOf": {"@type": "WebSite", "name": "GB10 Cluster Guide", "url": "https://capetron.github.io/gb10-cluster-guide/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GB10 Switched 200G RoCE Fabric on MikroTik CRS812", "description": "Building a 200G RoCE fabric for four to six GB10 nodes on MikroTik CRS812: breakout speed forcing, l2mtu, RSTP and the second-bridge trap.", "url": "https://capetron.github.io/gb10-cluster-guide/switched-fabric/", "dateModified": "2026-12-18", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "image": "https://capetron.github.io/gb10-cluster-guide/og.png", "author": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "publisher": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "isPartOf": {"@type": "WebSite", "name": "GB10 Cluster Guide", "url": "https://capetron.github.io/gb10-cluster-guide/"}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="../">GB10 Cluster Guide</a>
@@ -33,8 +33,10 @@
 <nav class="side" aria-label="Guide sections"><ol><li><a href="../">Overview</a></li><li><a href="../hardware/">Hardware</a></li><li><a href="../two-and-three-nodes/">Two and three nodes</a></li><li><a href="../switched-fabric/" aria-current="page">Switched fabric</a></li><li><a href="../validation/">Validation</a></li><li><a href="../serving-models/">Serving models</a></li><li><a href="../bill-of-materials/">Bill of materials</a></li><li><a href="../faq/">FAQ</a></li><li><a href="../parts-and-where-to-buy/">Parts and where to buy</a></li><li><a href="../compatibility/">Compatibility by part and model</a></li><li><a href="../sanitization-notes/">Sanitization notes</a></li></ol></nav>
 <main>
 <article>
-<h1 id="03-the-switched-fabric-mikrotik-crs812-for-four-or-more-gb10-workstations">03. The switched fabric: MikroTik CRS812 for four or more GB10 workstations</h1>
-<p><strong>Summary.</strong> Four or more GB10 workstations need a 200G-capable switch. We built a
+<h1 id="03-the-switched-fabric-mikrotik-crs812-for-four-to-eight-gb10-workstations">03. The switched fabric: MikroTik CRS812 for four to eight GB10 workstations</h1>
+<p><strong>Summary.</strong> A 200G-capable switch gives four or more GB10 workstations any-to-any links,
+lets you split the cluster, and is what NVIDIA recommends at eight. (Four units can also run
+as a switchless ring for inference; see <a href="../two-and-three-nodes/">02-two-and-three-nodes.md</a>.) We built a
 six-node fabric on two MikroTik CRS812-8DS-2DQ-2DDQ-RM switches running RouterOS 7.24.1:
 four MSI EdgeXpert units on the first switch through both of its QSFP56-DD ports broken
 out to 2 x 200G each, two DGX Spark Founders Edition units on the second switch through

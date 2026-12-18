@@ -17,14 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Clustering NVIDIA GB10 workstations">
 <meta property="og:locale" content="en_US">
-<meta property="article:modified_time" content="2026-10-01">
+<meta property="article:modified_time" content="2026-12-18">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DGX Spark Cluster Parts and Where to Buy Them">
 <meta name="twitter:description" content="Which QSFP112 cable fits a DGX Spark or GB10 cluster: NVIDIA-approved Amphenol and Luxshare parts, Lenovo 4X91U42988, switches, and sellers.">
 <meta name="twitter:image" content="https://capetron.github.io/gb10-cluster-guide/og.png">
 <link rel="stylesheet" href="../style.css">
 <link rel="sitemap" type="application/xml" href="https://capetron.github.io/gb10-cluster-guide/sitemap.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "DGX Spark Cluster Parts and Where to Buy Them", "description": "Which QSFP112 cable fits a DGX Spark or GB10 cluster: NVIDIA-approved Amphenol and Luxshare parts, Lenovo 4X91U42988, switches, and sellers.", "url": "https://capetron.github.io/gb10-cluster-guide/parts-and-where-to-buy/", "dateModified": "2026-10-01", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "image": "https://capetron.github.io/gb10-cluster-guide/og.png", "author": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "publisher": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "isPartOf": {"@type": "WebSite", "name": "GB10 Cluster Guide", "url": "https://capetron.github.io/gb10-cluster-guide/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "DGX Spark Cluster Parts and Where to Buy Them", "description": "Which QSFP112 cable fits a DGX Spark or GB10 cluster: NVIDIA-approved Amphenol and Luxshare parts, Lenovo 4X91U42988, switches, and sellers.", "url": "https://capetron.github.io/gb10-cluster-guide/parts-and-where-to-buy/", "dateModified": "2026-12-18", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "image": "https://capetron.github.io/gb10-cluster-guide/og.png", "author": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "publisher": {"@type": "Organization", "name": "Petronella Technology Group, Inc.", "url": "https://petronellatech.com/"}, "isPartOf": {"@type": "WebSite", "name": "GB10 Cluster Guide", "url": "https://capetron.github.io/gb10-cluster-guide/"}}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="../">GB10 Cluster Guide</a>
@@ -36,8 +36,8 @@
 <h1 id="08-parts-and-where-to-buy">08. Parts and where to buy</h1>
 <p><strong>Summary.</strong> Every GB10 workstation clusters over the same ConnectX-7 QSFP112 ports, so
 the parts list is short: one short QSFP112 passive direct-attach copper (DAC) cable per
-link for two or three nodes, and for four or more a 200G-capable switch, breakout DACs
-and one node cable per unit. This page lists the parts NVIDIA approves, the other parts
+link for two or three nodes, four cables for a four-node switchless ring, and for a switched
+cluster a 200G-capable switch, breakout DACs and one node cable per unit. This page lists the parts NVIDIA approves, the other parts
 owners report working, and where each one is sold. It is a buyer's reference, not a
 recommendation of one seller. Check current stock and pricing with each seller.</p>
 <h2 id="how-many-cables">How many cables</h2>
@@ -59,8 +59,14 @@ recommendation of one seller. Check current stock and pricing with each seller.<
 </tr>
 <tr>
 <td>3</td>
-<td>Switchless ring (NVIDIA's documented maximum without a switch)</td>
+<td>Switchless ring</td>
 <td>3</td>
+<td>none</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Switchless ring (tested by NVIDIA in October 2026; neighbors only, not a full mesh)</td>
+<td>4</td>
 <td>none</td>
 </tr>
 <tr>
@@ -71,7 +77,7 @@ recommendation of one seller. Check current stock and pricing with each seller.<
 </tr>
 <tr>
 <td>5 to 8</td>
-<td>Switch, measured by us, not an NVIDIA-supported configuration</td>
+<td>Switch, measured by us at six; NVIDIA published eight-node results in October 2026</td>
 <td>one per node</td>
 <td>switch(es), breakout DACs, an inter-switch DAC for two switches</td>
 </tr>
@@ -155,6 +161,32 @@ The 0.4 m parts suit units stacked directly on each other; 0.5 m gives a few mor
 for side-by-side units and for the longest run in a three-node ring. Outside the United
 States, or with no deadline, the Lenovo part is a sensible low-cost route.</p>
 <p>Part-by-part and model-by-model detail is in <a href="../compatibility/">09-compatibility.md</a>.</p>
+<h3 id="part-numbers-decoded">Part numbers decoded</h3>
+<p>The table above shows four part numbers for what is, electrically, one cable. Reading them:</p>
+<ul>
+<li><strong>NJAAKK-N911</strong> is the Amphenol part NVIDIA's retail channel lists as the DGX Spark
+  Stacking DAC Cable: QSFP to QSFP112, 32 AWG, 400 mm, LSZH jacket. The N911 suffix is a
+  length and build variant inside Amphenol's NJAAKK family.</li>
+<li><strong>NJAAKK0006</strong> is the 0.5 m sibling of the N911 and the name NVIDIA's Spark Stacking
+  documentation uses for the specification itself.</li>
+<li><strong>LMTQF022-SD-R</strong> is Luxshare's build of the same specification: 400 mm and 30 AWG. NVIDIA
+  approving both a 32 AWG and a 30 AWG cable for the same port is the clearest evidence that
+  wire gauge does not matter at these lengths (a lower AWG number is a thicker conductor).</li>
+<li><strong>NJAAKR-0006</strong> is the 0.5 m, 30 AWG Amphenol cable we validated and stock. It is built to
+  the NJAAKK0006 / LMTQF022-SD-R specification and is not the same part number as any of the
+  three NVIDIA lists. On a direct link it measured 111.86 Gb/s on one PCIe half and
+  196.08 Gb/s with both halves active, the baselines in
+  <a href="../validation/#baselines-direct-cable">04-validation.md</a>.</li>
+</ul>
+<p>A longer walk through the part numbers, with the user-guide wording quoted, is in our
+<a href="https://petronellatech.com/blog/njaakk-n911-vs-njaakk0006-dgx-spark-cable-part-numbers/">part-number explainer</a>.</p>
+<h3 id="the-64-gb-dgx-spark">The 64 GB DGX Spark</h3>
+<p>NVIDIA now lists the DGX Spark in 64 GB and 128 GB memory configurations, with the 64 GB
+configuration sold through participating OEM partners only. Both use the same GB10 and the
+same ConnectX-7 NIC at 200 Gb/s, so every cable and topology note in this guide applies to
+the 64 GB units unchanged, and pairing two of them over one cable is the same job as pairing
+two 128 GB units. Memory, not the link, is what changes: a 64 GB unit holds smaller models on its own,
+which is one more reason buyers of the 64 GB units pair two of them.</p>
 <h2 id="switch-and-switch-cables-four-nodes-or-more">Switch and switch cables (four nodes or more)</h2>
 <table>
 <thead>
@@ -196,7 +228,9 @@ switch, or a test that only uses one PCIe half. Run the checks in
 <a href="../validation/">04-validation.md</a> first.</p>
 <h2 id="sources">Sources</h2>
 <ul>
+<li>NVIDIA DGX Spark product page (64 GB or 128 GB memory configurations; 64 GB through participating OEM partners; ConnectX-7 NIC at 200 Gbps): <a href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/">https://www.nvidia.com/en-us/products/workstations/dgx-spark/</a></li>
 <li>NVIDIA DGX Spark User Guide, ConnectX-7 Networking (approved cables, 200 Gb/s per port, direct up to three systems, switch up to four): <a href="https://docs.nvidia.com/dgx/dgx-spark/spark-clustering.html">https://docs.nvidia.com/dgx/dgx-spark/spark-clustering.html</a></li>
+<li>NVIDIA developer blog, Running Frontier-Class AI Models Across 8 NVIDIA DGX Spark Nodes (October 22, 2026; switchless rings at four and eight nodes measured against a switch): <a href="https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/">https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/</a></li>
 <li>NVIDIA, Connect Three DGX Spark in a Ring Topology (port-by-port ring wiring): <a href="https://build.nvidia.com/spark/connect-three-sparks">https://build.nvidia.com/spark/connect-three-sparks</a></li>
 <li>NVIDIA developer forum, owner reports on the Lenovo 4X91U42988 and Amphenol NJAAKR-0006 (August and September 2026): <a href="https://forums.developer.nvidia.com/t/381031">https://forums.developer.nvidia.com/t/381031</a> , <a href="https://forums.developer.nvidia.com/t/362679">https://forums.developer.nvidia.com/t/362679</a> , <a href="https://forums.developer.nvidia.com/t/362403">https://forums.developer.nvidia.com/t/362403</a></li>
 <li>Our measurements and purchase notes, 2026-08-15 to 2026-08-31 (<a href="../validation/">04-validation.md</a>, <a href="../bill-of-materials/">06-bill-of-materials.md</a>)</li>
