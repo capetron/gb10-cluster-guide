@@ -48,7 +48,8 @@ documentation and each vendor's specification.
 ## Choosing a length
 
 0.4 m suits units stacked directly on each other. 0.5 m adds a few inches for
-side-by-side units and for the longest run in a three-node ring. Four or more nodes need a
+side-by-side units and for the longest run in a three- or four-node ring. A four-node ring
+takes four cables, one per unit. Eight nodes, a split cluster, or any-to-any traffic call for a
 switch ([03-switched-fabric.md](03-switched-fabric.md)).
 
 ## Where to buy

@@ -43,10 +43,15 @@ connectivity. [02-two-and-three-nodes.md](02-two-and-three-nodes.md). Ring kit:
 https://petronellatech.com/blog/dgx-spark-cluster-cables-in-stock-0-5m-qsfp112-400g-dac-for-every-gb10-workstation-159-shipped/
 
 **Can I cluster four without a switch?**
-Not usefully. Each unit has two ports; four units wired as four point-to-point links
-leave two units with no direct path to each other. We built it and confirmed there was
-no route between the non-adjacent pair. Four or more means a switch.
-[02-two-and-three-nodes.md](02-two-and-three-nodes.md).
+Yes, as a ring, for tensor-parallel inference. NVIDIA's October 22, 2026 eight-node post
+measured switchless rings at four and eight units and calls the four-node ring the simplest,
+lowest-cost four-node inference setup. It takes four cables, one per unit, each unit's Port 0
+to the next unit's Port 1. A ring of four is not a full mesh: each unit has two ports, so two
+of the units have no direct link to each other (we built four point-to-point links before we
+bought a switch and confirmed there was no route between the non-adjacent pair). In NVIDIA's
+numbers the switch was faster (36.34 against 32.82 tokens per second at four nodes on
+Qwen3.8-27B NVFP4 decode). Use a switch to split the cluster, run any-to-any workloads, or
+grow to eight. [02-two-and-three-nodes.md](02-two-and-three-nodes.md). Source: https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/
 
 **Which switch?**
 We use the MikroTik CRS812-8DS-2DQ-2DDQ-RM with QSFP56-DD to 2 x QSFP56 breakout DACs.

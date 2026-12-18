@@ -1,6 +1,6 @@
 # Clustering NVIDIA GB10 workstations
 
-**Two nodes, a three-node ring, and a switched 200G RoCE fabric for four or more.**
+**Two nodes, a three- or four-node ring, and a switched 200G RoCE fabric for larger or any-to-any clusters.**
 
 By Petronella Technology Group, Inc. (Raleigh, North Carolina). License: CC BY 4.0.
 
@@ -22,8 +22,9 @@ spots where the text says "the cable") and nowhere else.
 ## Who this is for
 
 - Anyone with two or three GB10 workstations who wants them to work as one memory pool.
-- Anyone with four or more who needs to pick a switch, configure it correctly on the first
-  try, and prove the fabric is running at line rate before blaming the model.
+- Anyone with four units deciding between a switchless ring and a switch (NVIDIA tested both
+  in October 2026), and anyone going past four who needs to pick a switch, configure it
+  correctly on the first try, and prove the fabric is running at line rate before blaming the model.
 - Anyone deciding whether to buy a fourth, sixth, or eighth unit, and what that buys.
 
 ## Decision tree
@@ -40,9 +41,16 @@ How many GB10 workstations?
          Cable: https://petronellatech.com/hardware/dgx-spark-cluster-cable/
 
   3  ->  Three cables in a ring, each unit uses both QSFP ports. NVIDIA-official,
-         switchless. This is the switchless ceiling: each unit has only two ports.
+         switchless. Three is the largest full mesh: each unit has only two ports.
          Read docs/02-two-and-three-nodes.md.
          Ring kit (3-pack): https://petronellatech.com/blog/dgx-spark-cluster-cables-in-stock-0-5m-qsfp112-400g-dac-for-every-gb10-workstation-159-shipped/
+
+  4  ->  Two choices. A switchless ring: four cables, one per unit, Port 0 to the
+         next unit's Port 1. NVIDIA measured it in October 2026 and calls it the
+         simplest, lowest-cost four-node inference setup. Not a full mesh.
+         Or a switch, for any-to-any traffic or to split the cluster (next entry).
+         Read docs/02-two-and-three-nodes.md.
+         Ring kit (4-pack): https://petronellatech.com/hardware/dgx-spark-cluster-cable/
 
   4+ ->  A 200G-capable switch. We used MikroTik CRS812-8DS-2DQ-2DDQ-RM with
          QSFP56-DD to 2x QSFP56 breakout DACs and the same 0.5 m QSFP112 cable

@@ -2,8 +2,8 @@
 
 **Summary.** Every GB10 workstation clusters over the same ConnectX-7 QSFP112 ports, so
 the parts list is short: one short QSFP112 passive direct-attach copper (DAC) cable per
-link for two or three nodes, and for four or more a 200G-capable switch, breakout DACs
-and one node cable per unit. This page lists the parts NVIDIA approves, the other parts
+link for two or three nodes, four cables for a four-node switchless ring, and for a switched
+cluster a 200G-capable switch, breakout DACs and one node cable per unit. This page lists the parts NVIDIA approves, the other parts
 owners report working, and where each one is sold. It is a buyer's reference, not a
 recommendation of one seller. Check current stock and pricing with each seller.
 
@@ -12,9 +12,10 @@ recommendation of one seller. Check current stock and pricing with each seller.
 | Nodes | Topology | Node cables | Other parts |
 |---|---|---|---|
 | 2 | Direct, Port 0 to Port 0 | 1 | none |
-| 3 | Switchless ring (NVIDIA's documented maximum without a switch) | 3 | none |
+| 3 | Switchless ring | 3 | none |
+| 4 | Switchless ring (tested by NVIDIA in October 2026; neighbors only, not a full mesh) | 4 | none |
 | 4 | Switch (NVIDIA's documented switch playbook covers up to four) | 4 | one 200G switch, breakout DACs |
-| 5 to 8 | Switch, measured by us, not an NVIDIA-supported configuration | one per node | switch(es), breakout DACs, an inter-switch DAC for two switches |
+| 5 to 8 | Switch, measured by us at six; NVIDIA published eight-node results in October 2026 | one per node | switch(es), breakout DACs, an inter-switch DAC for two switches |
 
 Three-node ring wiring, from NVIDIA's ring playbook: Node 1 Port 0 to Node 2 Port 1,
 Node 2 Port 0 to Node 3 Port 1, Node 3 Port 0 to Node 1 Port 1. Every cable joins a
@@ -114,6 +115,7 @@ switch, or a test that only uses one PCIe half. Run the checks in
 
 - NVIDIA DGX Spark product page (64 GB or 128 GB memory configurations; 64 GB through participating OEM partners; ConnectX-7 NIC at 200 Gbps): https://www.nvidia.com/en-us/products/workstations/dgx-spark/
 - NVIDIA DGX Spark User Guide, ConnectX-7 Networking (approved cables, 200 Gb/s per port, direct up to three systems, switch up to four): https://docs.nvidia.com/dgx/dgx-spark/spark-clustering.html
+- NVIDIA developer blog, Running Frontier-Class AI Models Across 8 NVIDIA DGX Spark Nodes (October 22, 2026; switchless rings at four and eight nodes measured against a switch): https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/
 - NVIDIA, Connect Three DGX Spark in a Ring Topology (port-by-port ring wiring): https://build.nvidia.com/spark/connect-three-sparks
 - NVIDIA developer forum, owner reports on the Lenovo 4X91U42988 and Amphenol NJAAKR-0006 (August and September 2026): https://forums.developer.nvidia.com/t/381031 , https://forums.developer.nvidia.com/t/362679 , https://forums.developer.nvidia.com/t/362403
 - Our measurements and purchase notes, 2026-08-15 to 2026-08-31 ([04-validation.md](04-validation.md), [06-bill-of-materials.md](06-bill-of-materials.md))

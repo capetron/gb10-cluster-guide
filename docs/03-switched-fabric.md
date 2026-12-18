@@ -1,6 +1,8 @@
-# 03. The switched fabric: MikroTik CRS812 for four or more GB10 workstations
+# 03. The switched fabric: MikroTik CRS812 for four to eight GB10 workstations
 
-**Summary.** Four or more GB10 workstations need a 200G-capable switch. We built a
+**Summary.** A 200G-capable switch gives four or more GB10 workstations any-to-any links,
+lets you split the cluster, and is what NVIDIA recommends at eight. (Four units can also run
+as a switchless ring for inference; see [02-two-and-three-nodes.md](02-two-and-three-nodes.md).) We built a
 six-node fabric on two MikroTik CRS812-8DS-2DQ-2DDQ-RM switches running RouterOS 7.24.1:
 four MSI EdgeXpert units on the first switch through both of its QSFP56-DD ports broken
 out to 2 x 200G each, two DGX Spark Founders Edition units on the second switch through

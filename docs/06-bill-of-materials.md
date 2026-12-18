@@ -19,6 +19,7 @@ one we stock is Amphenol NJAAKR-0006, 30 AWG). It is rated 400G and links at 200
 | Single cable | 1 | | | $159 |
 | 2-pack | | | pairs | $299 ($149.50 each) |
 | 3-pack ring kit | | 1 | | $435 ($145 each) |
+| 4-pack four-node ring kit (four nodes, switchless ring) | | | | $568 ($142 each) |
 
 Free shipping inside the United States; United States addresses only; in stock and
 ships in 1 to 3 business days; 30-day compatibility guarantee. Volume pricing for five or
@@ -93,6 +94,7 @@ Fabric only, excluding the nodes and the switch itself:
 |---|---|---|---|---|
 | 2 nodes, direct | 1 x $159 | | | $159 |
 | 3 nodes, ring | 3-pack $435 | | | $435 |
+| 4 nodes, ring | 4-pack $568 | | | $568 |
 | 4 nodes, one switch | 2 x 2-pack $598 | 2 x $138 | | $874 plus switch |
 | 6 nodes, two switches | 3 x 2-pack $897 | 3 x $138 | 1 DAC (reused or about $159) | $1,311 to $1,470 plus two switches |
 | 8 nodes, two switches | 4 x 2-pack $1,196 | 4 x $138 | 1 DAC | $1,748 to $1,907 plus two switches |

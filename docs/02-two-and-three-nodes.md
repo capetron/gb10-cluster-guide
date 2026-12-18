@@ -1,10 +1,12 @@
-# 02. Two nodes and three nodes: the switchless configurations
+# 02. Two, three and four nodes: the switchless configurations
 
 **Summary.** NVIDIA supports two switchless topologies for GB10 workstations: two units
 joined by one QSFP cable, and three units joined by three cables in a ring, each unit
 using both of its QSFP ports. Both are covered by official NVIDIA playbooks and both are
-what the cluster cable was made for. Three is the switchless ceiling because each unit
-has exactly two ports; a fourth unit needs a switch (see [03-switched-fabric.md](03-switched-fabric.md)).
+what the cluster cable was made for. Three is the largest full mesh, because each unit
+has exactly two ports. Since October 22, 2026 NVIDIA has also published results for
+switchless rings of four and eight units; a ring of four works for tensor-parallel
+inference, and a switch is the choice for any-to-any traffic (see [03-switched-fabric.md](03-switched-fabric.md)).
 This document covers the physical connection, addressing that survives reboots, jumbo
 frames, how to prove the link is healthy before you start a model, and why bonding the
 two PCIe halves of a port does not do what people expect.
@@ -48,12 +50,21 @@ the two ends of that cable sit in different subnets and ping fails. Every unit h
 direct link to every other unit, so this is a full mesh, not a bus. Prerequisites match
 the two-node playbook plus current OS and firmware on all three.
 
-This is the switchless ceiling. With two ports per unit, a fourth unit cannot reach every
+Three is the largest switchless full mesh. With two ports per unit, a fourth unit cannot reach every
 other unit directly; you can wire four units as four point-to-point links, but then two
 of the units have no direct path to each other. We built exactly that with four units and
 /30 links before we bought the switch and confirmed there was no route between the two
 non-adjacent units. All-to-all over four needs three links per node, and the hardware has
-two. Four or more means a switch.
+two.
+
+A ring of four is still useful. NVIDIA's October 22, 2026 post, Running Frontier-Class AI
+Models Across 8 NVIDIA DGX Spark Nodes, measured switchless rings at four and eight units
+and calls the four-node ring the simplest, lowest-cost four-node inference setup: four
+cables, one per unit, each unit's Port 0 to the next unit's Port 1. NVIDIA's Qwen3.8-27B
+NVFP4 decode numbers were 32.82 tokens per second on the four-node ring against 36.34 on a
+switch, and 40.11 against 52.58 at eight. We have not built a four-node ring ourselves; our
+four-unit and larger measurements are on the switch. Pick the switch to split the cluster,
+run any-to-any workloads, or grow to eight. Source: https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/
 
 Three cables: https://petronellatech.com/blog/dgx-spark-cluster-cables-in-stock-0-5m-qsfp112-400g-dac-for-every-gb10-workstation-159-shipped/
 
